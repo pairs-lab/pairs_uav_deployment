@@ -14,9 +14,9 @@ pre_input="export UAV_NAME=$UAV_NAME; export ROS_MASTER_URI=http://$UAV_NAME:113
 # define commands
 # 'name' 'command'
 input=(
-  'Rviz' "waitForRos; roslaunch mrs_uav_deployment rviz.launch
+  'Rviz' "waitForRos; roslaunch pairs_uav_deployment rviz.launch
 "
-  'RvizInterface' "waitForRos; roslaunch mrs_rviz_plugins rviz_interface.launch
+  'RvizInterface' "waitForRos; roslaunch pairs_rviz_plugins rviz_interface.launch
 "
   # 'Layout' "waitForRos; sleep 2; ~/.i3/layout_manager.sh layout.json"
 )
@@ -29,7 +29,12 @@ init_window="RvizInterface"
 
 attach=true
 
-export TMUX_BIN="/usr/bin/tmux -L mrs -f /etc/ctu-mrs/tmux.conf"
+# use the system-wide PAIRS tmux config if it is installed
+if [ -f /etc/ctu-pairs/tmux.conf ]; then
+  export TMUX_BIN="/usr/bin/tmux -L pairs -f /etc/ctu-pairs/tmux.conf"
+else
+  export TMUX_BIN="/usr/bin/tmux -L pairs"
+fi
 
 SESSION_NAME=$PROJECT_NAME
 
@@ -95,7 +100,7 @@ done
 # send commands
 for ((i=0; i < ${#cmds[*]}; i++));
 do
-  $TMUX_BIN send-keys -t $SESSION_NAME:$(($i+1)) "cd $SCRIPTPATH;${pre_input};${cmds[$i]}"
+  $TMUX_BIN send-keys -t $SESSION_NAME:$(($i+1)) "cd $SCRIPTPATH;${pre_input};${cmds[$i]}"
 done
 
 # identify the index of the init window
@@ -115,10 +120,10 @@ if $attach; then
   then
     $TMUX_BIN -2 attach-session -t $SESSION_NAME
   else
-    tmux detach-client -E "tmux -L mrs a -t $SESSION_NAME"
+    tmux detach-client -E "tmux -L pairs a -t $SESSION_NAME"
   fi
 else
   echo "The session was started"
   echo "You can later attach by calling:"
-  echo "  tmux -L mrs a -t $SESSION_NAME"
+  echo "  tmux -L pairs a -t $SESSION_NAME"
 fi

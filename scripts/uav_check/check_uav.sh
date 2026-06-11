@@ -340,13 +340,13 @@ workspace_check () {
       echo -e "${GREEN}valid${NC}"
     else
       echo -e "${RED}$workspace is not a valid ROS workspace${NC}"
-      echo -e "${YELLOW}run the mrs_uav_system install script!${NC}"
+      echo -e "${YELLOW}run the pairs_uav_system install script!${NC}"
       ret_val=1
     fi
 
   else
     echo -e "${RED}missing${NC}"
-    echo -e "${YELLOW}run the mrs_uav_system install script!${NC}"
+    echo -e "${YELLOW}run the pairs_uav_system install script!${NC}"
     ret_val=1
   fi
   # check workspace extension
@@ -373,7 +373,7 @@ then
 else
   echo -e "${RED}found${NC}"
   echo -e "${YELLOW}$workspace has the -march=native flag enabled${NC}"
-  echo -e "${YELLOW}This flag is no longer used in the MRS system, remove it${NC}"
+  echo -e "${YELLOW}This flag is no longer used in the PAIRS system, remove it${NC}"
   ret_val=1
 fi
 

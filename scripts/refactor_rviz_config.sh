@@ -1,6 +1,6 @@
 #!/bin/bash
 
-PACKAGE_PATH=$(rospack find mrs_uav_deployment)
+PACKAGE_PATH=$(rospack find pairs_uav_deployment)
 
 cp $PACKAGE_PATH/config/rviz/default.rviz /tmp/default.rviz
 
