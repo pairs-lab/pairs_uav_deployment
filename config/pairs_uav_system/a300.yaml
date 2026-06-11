@@ -1,0 +1,5 @@
+motor_params:
+  n_motors: 4
+  a: 0.2600
+  b: -0.1765
+
