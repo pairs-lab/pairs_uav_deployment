@@ -10,7 +10,7 @@ import os
 use_linear_term = False
 
 if use_linear_term:
-    print('\033[1m' + 'The linear term is not yet supported by the MRS UAV System')
+    print('\033[1m' + 'The linear term is not yet supported by the PAIRS UAV System')
     print('!!! THE PRODUCED THRUST CURVE PARAMETERS WILL NOT WORK !!!')
     print('\033[0m')
 
@@ -123,7 +123,7 @@ if use_linear_term:
     }
 
     with open('tmp.yaml', 'w') as outfile:
-        outfile.write('# THIS VERSION OF THRUST CURVE IS NOT YET IMPLEMENTED IN THE MRS UAV SYSTEM\n')
+        outfile.write('# THIS VERSION OF THRUST CURVE IS NOT YET IMPLEMENTED IN THE PAIRS UAV SYSTEM\n')
         outfile.write('# DO NOT USE\n\n')
         outfile.write('# Thrust curve parameters\n')
         outfile.write('# k_quad - quadratic term\n')
@@ -158,7 +158,7 @@ os.remove("tmp.yaml")
 print('\nOutput written to output.yaml')
 
 if use_linear_term:
-    print('\033[1m' + '\nThe linear term is not yet supported by the MRS UAV System')
+    print('\033[1m' + '\nThe linear term is not yet supported by the PAIRS UAV System')
     print('!!! THE PRODUCED THRUST CURVE PARAMETERS WILL NOT WORK !!!')
     print('\033[0m')
 

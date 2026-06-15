@@ -21,7 +21,7 @@ if os.path.exists("/tmp/pixhawk_config_tmp.txt"):
   os.remove("/tmp/pixhawk_config_tmp.txt")
 
 print(BOLD + "This script will test Pixhawk connections and parameters" + END)
-print(BOLD + "Mavros and ROS is required for this step, if you did not install the MRS UAV System, this will not work" + END)
+print(BOLD + "Mavros and ROS is required for this step, if you did not install the PAIRS UAV System, this will not work" + END)
 print(BOLD + "This script can run for up to a minute, do not interrupt it" + END)
 
 rospy.init_node('pixhawk_tester')

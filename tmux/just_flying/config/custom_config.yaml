@@ -17,7 +17,7 @@ pairs_uav_managers:
     agl_height_estimator: "garmin_agl" # only slightly filtered height for checking min height (not used in control feedback)
 
 
-  #Config for the MRS UAV Status topic rate display
+  #Config for the PAIRS UAV Status topic rate display
   
   #want_hz - fill out topic to be monitored, "topic_name display_name nominal_rate(Hz)"
   #topic_name - if you ommit "/" in the begining of the topic name, the $UAV_NAME namespace will be filled out automatically
