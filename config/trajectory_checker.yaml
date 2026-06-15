@@ -1,4 +1,4 @@
-trajectory_folder: "/home/mrs/git/uav_modules/ros_packages/trajectory_loader/sample_trajectories"
+trajectory_folder: "/home/pairs/git/uav_modules/ros_packages/trajectory_loader/sample_trajectories"
 trajectory_files: ["trajectory1.txt", "trajectory2.txt", "circle_10_5.txt", "eight_8ms.txt"]
 
 process_all: true # if true, all files in the trajectory_folder are processed
